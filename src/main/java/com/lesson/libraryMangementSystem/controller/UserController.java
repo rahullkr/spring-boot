@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.lesson.libraryMangementSystem.Entity.User;
@@ -24,12 +25,12 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public void createUser(User user) {
+    public void createUser(@RequestBody User user) {
         userService.saveUser(user);
     }
 
     @PutMapping("/users/{username}")
-    public void updateUser(@PathVariable String username, User user) {
+    public void updateUser(@PathVariable String username, @RequestBody User user) {
         User useinddb = userService.findByUsername(username);
         if (useinddb == null) {
             throw new RuntimeException("User not found");
