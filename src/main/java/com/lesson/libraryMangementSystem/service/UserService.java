@@ -3,6 +3,7 @@ package com.lesson.libraryMangementSystem.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -18,21 +19,44 @@ public class UserService {
     private PasswordEncoder passwordEncoder;
     
     public void saveUser(User user) {
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepository.save(user);
+        try {
+            if (user == null || user.getPassword() == null || user.getPassword().isBlank()) {
+                throw new IllegalArgumentException("User and password are required");
+            }
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            userRepository.save(user);
+        } catch (DataAccessException ex) {
+            throw new IllegalStateException("Unable to save user", ex);
+        }
     }
     
     public User findByUsername(String username) {
-        return userRepository.findByUsername(username);
+        try {
+            return userRepository.findByUsername(username);
+        } catch (DataAccessException ex) {
+            throw new IllegalStateException("Unable to find user", ex);
+        }
     }
     public User findById(Long id) {
-        return userRepository.findById(id).orElse(null);
+        try {
+            return userRepository.findById(id).orElse(null);
+        } catch (DataAccessException ex) {
+            throw new IllegalStateException("Unable to find user", ex);
+        }
     }
     public List<User> getAllUsers() {
-        return userRepository.findAll();
+        try {
+            return userRepository.findAll();
+        } catch (DataAccessException ex) {
+            throw new IllegalStateException("Unable to retrieve users", ex);
+        }
     }
     public void deleteUserById(Long id) {
-        userRepository.deleteById(id);
+        try {
+            userRepository.deleteById(id);
+        } catch (DataAccessException ex) {
+            throw new IllegalStateException("Unable to delete user", ex);
+        }
     }
     
 }
