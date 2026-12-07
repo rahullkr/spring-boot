@@ -26,6 +26,7 @@ public class SpringSecurity {
                 .authenticationProvider(authenticationProvider(userDetailServiceImp, passwordEncoder()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/users").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/users").permitAll()
                         .requestMatchers("/health-check").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
